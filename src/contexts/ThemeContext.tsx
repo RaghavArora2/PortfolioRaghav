@@ -7,12 +7,10 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+// public/theme-init.js sets the class before first paint; read it back so React agrees.
 const getInitialTheme = (): boolean => {
-  if (typeof window === 'undefined') return false;
-  const stored = localStorage.getItem('theme');
-  if (stored === 'dark') return true;
-  if (stored === 'light') return false;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if (typeof document === 'undefined') return false;
+  return document.documentElement.classList.contains('dark');
 };
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {

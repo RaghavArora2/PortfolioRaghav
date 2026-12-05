@@ -1,73 +1,82 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, Sparkles, X } from 'lucide-react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import Container from './ui/Container';
 import Button from './ui/Button';
 import ThemeToggle from './ThemeToggle';
-import { NAV_LINKS, RESUME_URL } from '../lib/site';
+import { NAV_LINKS, RESUME_URL, scrollToId } from '../lib/site';
 import { openPortfolioZara } from '../lib/zaraClient';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
+  const [active, setActive] = useState('');
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-      const scrollPos = window.scrollY + 100;
-      document.querySelectorAll('section[id]').forEach((section) => {
-        const el = section as HTMLElement;
-        if (scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.clientHeight) {
-          setActiveSection(el.id);
-        }
-      });
-    };
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
 
-  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    document.querySelectorAll('section[id]').forEach((s) => io.observe(s));
+
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setIsOpen(false);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', onKey);
+      io.disconnect();
+    };
   }, []);
 
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      window.scrollTo({ top: el.offsetTop - 80, behavior: 'smooth' });
-      setIsOpen(false);
-    }
+  const go = (id: string) => {
+    scrollToId(id);
+    setIsOpen(false);
   };
 
   return (
     <nav
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'border-b border-hairline bg-canvas/85 backdrop-blur-md' : 'bg-transparent'
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled ? 'border-b border-hairline bg-canvas/80 backdrop-blur-xl' : 'bg-transparent'
       }`}
     >
+      <motion.div
+        className="absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-accent to-highlight"
+        style={{ scaleX: progress }}
+      />
       <Container className="flex h-16 items-center justify-between">
         <button
-          onClick={() => scrollTo('hero')}
-          className="font-display text-lg font-bold tracking-tight text-ink"
+          onClick={() => go('hero')}
+          className="group flex items-center gap-2.5 font-display text-[15px] font-bold tracking-tight text-ink"
         >
-          Raghav Arora
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-[13px] font-extrabold text-canvas transition-transform duration-300 group-hover:rotate-[-8deg]">
+            RA
+          </span>
+          <span className="hidden sm:inline">Raghav Arora</span>
         </button>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 rounded-full border border-hairline bg-elevated/70 p-1 backdrop-blur md:flex">
           {NAV_LINKS.map((item) => (
             <button
               key={item.id}
-              onClick={() => scrollTo(item.id)}
-              className={`relative px-3 py-2 text-sm font-medium transition-colors ${
-                activeSection === item.id ? 'text-ink' : 'text-muted hover:text-ink'
+              onClick={() => go(item.id)}
+              className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                active === item.id ? 'text-canvas' : 'text-muted hover:text-ink'
               }`}
             >
-              {item.label}
-              {activeSection === item.id && (
-                <span className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-accent" />
+              {active === item.id && (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 -z-0 rounded-full bg-ink"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                />
               )}
+              <span className="relative z-10">{item.label}</span>
             </button>
           ))}
         </div>
@@ -76,32 +85,25 @@ const Navbar = () => {
           <button
             type="button"
             onClick={openPortfolioZara}
-            className="hidden h-10 items-center gap-2 rounded-md border border-hairline px-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:bg-accent-weak sm:inline-flex"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-hairline px-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:bg-accent-weak"
+            aria-label="Ask Zara about Raghav"
           >
             <Sparkles className="h-4 w-4 text-accent" />
-            Ask Zara
+            <span className="hidden sm:inline">Ask Zara</span>
           </button>
           <ThemeToggle />
           <div className="hidden md:block">
-            <Button href={RESUME_URL} external>
+            <Button href={RESUME_URL} external className="rounded-full">
               Résumé
             </Button>
           </div>
           <button
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-ink md:hidden"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
             aria-expanded={isOpen}
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-          <button
-            type="button"
-            onClick={openPortfolioZara}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-accent sm:hidden"
-            aria-label="Ask Portfolio Zara"
-          >
-            <Sparkles className="h-5 w-5" />
           </button>
         </div>
       </Container>
@@ -112,9 +114,9 @@ const Navbar = () => {
             {NAV_LINKS.map((item) => (
               <button
                 key={item.id}
-                onClick={() => scrollTo(item.id)}
+                onClick={() => go(item.id)}
                 className={`py-3 text-left text-base font-medium ${
-                  activeSection === item.id ? 'text-ink' : 'text-muted'
+                  active === item.id ? 'text-ink' : 'text-muted'
                 }`}
               >
                 {item.label}
@@ -122,7 +124,7 @@ const Navbar = () => {
             ))}
             <div className="mt-3 border-t border-hairline pt-4">
               <Button href={RESUME_URL} external fullWidth>
-                View Résumé
+                View résumé
               </Button>
             </div>
           </Container>

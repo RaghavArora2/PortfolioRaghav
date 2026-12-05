@@ -17,10 +17,12 @@ export default {
           hover: 'rgb(var(--color-accent-hover) / <alpha-value>)',
           weak: 'rgb(var(--color-accent-weak) / <alpha-value>)',
         },
+        highlight: 'rgb(var(--color-highlight) / <alpha-value>)',
         success: 'rgb(var(--color-success) / <alpha-value>)',
       },
       fontFamily: {
-        display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
@@ -29,11 +31,12 @@ export default {
         metric: ['2.25rem', { lineHeight: '2.5rem', letterSpacing: '-0.01em' }],
       },
       maxWidth: {
-        container: '1140px',
+        container: '1180px',
       },
       borderRadius: {
         md: '10px',
-        lg: '14px',
+        lg: '16px',
+        xl: '22px',
       },
       boxShadow: {
         card: '0 1px 3px rgb(var(--shadow-rgb) / 0.08)',

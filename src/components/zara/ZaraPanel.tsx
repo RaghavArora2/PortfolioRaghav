@@ -7,8 +7,8 @@ type Message = { role: 'assistant' | 'user'; content: string };
 
 const STARTERS = [
   'What kind of roles is Raghav looking for?',
-  'Tell me about his AI projects.',
-  'What has he shipped at WellnessZ?',
+  'What did he do on Coach AI?',
+  'Tell me about Zara and Khoj.',
 ];
 
 const WELCOME: Message = {

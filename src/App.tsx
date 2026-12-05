@@ -1,13 +1,15 @@
-import About from './components/About';
-import Capabilities from './components/Capabilities';
+import Approach from './components/Approach';
+import Builds from './components/Builds';
+import Enterprise from './components/Enterprise';
+import FitCheck from './components/FitCheck';
+import Platform from './components/Platform';
+import CoachAI from './components/CoachAI';
 import Contact from './components/Contact';
-import Experience from './components/Experience';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
-import ImpactMetrics from './components/ImpactMetrics';
+import Journey from './components/Journey';
 import Navbar from './components/Navbar';
-import SelectedWins from './components/SelectedWins';
-import SelectedWork from './components/SelectedWork';
+import ProofStrip from './components/ProofStrip';
 import ZaraPanel from './components/zara/ZaraPanel';
 import { ThemeProvider } from './contexts/ThemeContext';
 
@@ -18,12 +20,14 @@ function App() {
         <Navbar />
         <main>
           <Hero />
-          <ImpactMetrics />
-          <SelectedWins />
-          <About />
-          <Experience />
-          <Capabilities />
-          <SelectedWork />
+          <ProofStrip />
+          <CoachAI />
+          <Platform />
+          <Enterprise />
+          <Journey />
+          <Builds />
+          <FitCheck />
+          <Approach />
           <Contact />
         </main>
         <Footer />

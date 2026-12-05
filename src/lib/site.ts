@@ -1,27 +1,30 @@
 // Central source for links and contact data.
-// Swap RESUME_URL to "/resume.pdf" once the PDF is added to /public.
 
-export const RESUME_URL =
-  'https://drive.google.com/file/d/1B8t1FmlP2BD6ci2UjjGyE97NgJFapKhR/view?usp=sharing';
+export const RESUME_URL = '/raghav-arora-resume.pdf';
 
 export const CONTACT = {
   email: 'raghavarora419@gmail.com',
   phone: '+91 9815919243',
   phoneHref: 'tel:+919815919243',
-  linkedin: 'https://www.linkedin.com/in/raghavarora2003',
-  linkedinLabel: 'linkedin.com/in/raghavarora2003',
+  linkedin: 'https://www.linkedin.com/in/raghav-arora2003/',
+  linkedinLabel: 'linkedin.com/in/raghav-arora2003',
   github: 'https://github.com/RaghavArora2',
   githubLabel: 'github.com/RaghavArora2',
-  location: 'Noida, Uttar Pradesh, India',
+  location: 'Noida, India',
 };
 
 export const NAV_LINKS = [
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'capabilities', label: 'Capabilities' },
-  { id: 'work', label: 'Work' },
+  { id: 'coach-ai', label: 'Coach AI' },
+  { id: 'enterprise', label: 'Enterprise' },
+  { id: 'journey', label: 'Journey' },
+  { id: 'work', label: 'Builds' },
+  { id: 'fit', label: 'Fit check' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
-export const ROLES_OPEN_TO =
-  'Technical Project Manager · Program Manager · Startup Operator · Product Operations';
+export const ROLES_OPEN_TO = 'Product Manager · Associate Product Manager · AI Product roles';
+
+export const scrollToId = (id: string) => {
+  const el = document.getElementById(id);
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' });
+};

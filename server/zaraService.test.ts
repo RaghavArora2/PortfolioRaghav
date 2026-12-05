@@ -106,7 +106,7 @@ describe('Portfolio Zara API behavior', () => {
   it('sends only a stateless, tool-free request', async () => {
     const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(
       new Response(
-        JSON.stringify({ choices: [{ message: { content: 'Raghav is a Technical Project Manager.' } }] }),
+        JSON.stringify({ choices: [{ message: { content: 'Raghav is a Product Manager.' } }] }),
         { status: 200, headers: { 'Content-Type': 'application/json' } },
       ),
     );
@@ -115,7 +115,7 @@ describe('Portfolio Zara API behavior', () => {
       apiKey: 'server-only-key',
       fetchImpl,
     });
-    expect(result).toEqual({ ok: true, answer: 'Raghav is a Technical Project Manager.' });
+    expect(result).toEqual({ ok: true, answer: 'Raghav is a Product Manager.' });
     const init = fetchImpl.mock.calls[0]?.[1];
     const payload = JSON.parse(String(init?.body)) as Record<string, unknown>;
     expect(payload.model).toBe('gpt-4o-mini');

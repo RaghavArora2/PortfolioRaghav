@@ -1,83 +1,41 @@
 # SOURCE OF TRUTH
 
-## Current Position
-Technical Project Manager @ WellnessZ
+Last updated: 5 Dec 2026. Everything on the site must match the final APM résumé
+(`public/raghav-arora-resume.pdf`) and LinkedIn. Never invent numbers.
 
-## Career Journey
-BDE → Customer Success → Operations → Technical Project Manager
+## Current position
+Product Manager @ WellnessZ (HealthTech SaaS, Noida), Oct 2025 – present.
 
-## Key Achievements
-- Managed engineering team
-- Coordinated releases
-- Led product delivery
-- Stakeholder management
-- Client-facing responsibilities
+## Career path (all at WellnessZ)
+Sales Engineer Intern (Jan–Jul 2025) → Product Operations Associate (Jul–Oct 2025) → Product Manager (Oct 2025–)
 
-## Skills
-...
+## Approved numbers (do not add others)
+- Platform: 10k+ users
+- Coach AI: 15–20 min → ~10 min per meal plan; available to 7,000+ coaches; 5,000+ meal plans generated
+- 12+ engineers led (BE, FE, mobile, QA, DevOps)
+- 25+ features delivered
+- 200+ production deployments coordinated, 100+ white-label apps, 200+ client engagements
+- 30+ production issues/month coordinated (Product Ops role)
+- Khoj: 5,000-item catalog, 120-query test set, ~21% of Flipkart searches are Hinglish (no accuracy number yet)
 
-## Resume
-Raghav Arora
-Phone-Alt +91 9815919243 | Envelope raghavarora419@gmail.com | LINKEDIN LinkedIn | Github GitHub
-SUMMARY
-Technical Project Manager with experience leading engineering delivery, stakeholder management, and operational excellence across
-SaaS products serving 10k+ users. Skilled in driving cross-functional execution, process improvement, and customer-facing technology
-initiatives in fast-paced startup environments.
-SKILLS
-Program & Project Management: Stakeholder Management, Requirement Gathering, Requirements Documentation, Agile Delivery,
-Sprint Planning, Roadmapping, Cross-Functional Leadership
-Operations & Process Improvement: SOP Creation, Escalation Management, Workflow Automation, Incident Management
-Technical Foundations: SQL, System Design, API Integrations, Redis, Database Design, Scalability
-Cloud & DevOps: AWS (EC2, S3), Docker, CI/CD, Deployment Pipelines
-Tools: Git, Postman, MongoDB
-EXPERIENCE
-WellnessZ Oct 2025 – Present
-Technical Project Manager
-• Led a cross-functional team of 12+ engineers across backend, frontend, mobile, QA, and DevOps functions supporting a
-health-tech platform serving 10k+ users.
-• Owned end-to-end delivery of 25+ product features from requirement gathering and prioritization through deployment and
-post-release support.
-• Worked directly with founders, enterprise clients, and stakeholders to define roadmaps, align execution with business goals, and
-balance technical constraints.
-• Served as the primary escalation point for production and customer-facing issues, coordinating engineering and support teams to
-ensure timely resolution.
-• Coordinated 200+ production deployments across web, backend, and mobile applications while improving release reliability through
-structured staging and testing processes.
-• Oversaw delivery, deployment, and operational support for 100+ white-label web and mobile applications across healthcare and
-wellness domains.
-• Managed customer onboarding, escalations, and project delivery across 200+ client engagements, ensuring successful
-implementation and issue resolution.
-WellnessZ Jul 2025 – Oct 2025
-Head of Operations
-• Designed and implemented SOPs, operational workflows, and accountability frameworks across multiple business functions to
-improve execution consistency and team efficiency.
-• Built automation, reporting, and tracking systems using Google Sheets and Apps Script, reducing manual effort and improving
-operational visibility.
-• Created escalation frameworks between Customer Success, Product, and Engineering teams, improving issue resolution and
-cross-functional collaboration.
-• Monitored operational KPIs and coordinated resolution of 30+ production issues monthly while maintaining customer satisfaction
-and service reliability.
-• Collaborated directly with founders on operational scaling, customer retention initiatives, and process optimization strategies.
-Freelancer Jan 2023 – Present
-Web Development & Client Delivery
-• Delivered 100+ websites and web applications across healthcare, wellness, retail, and local business sectors.
-• Managed requirement gathering, project planning, stakeholder communication, and delivery across multiple concurrent client
-engagements.
-• Built long-term client relationships through iterative delivery and business-focused solution design.
-EDUCATION
-Guru Nanak Dev University Aug 2021 – Apr 2025
-Bachelor of Technology (Computer Science & Engineering)
+## Enterprise clients (Raghav confirmed 5 Dec)
+RebootGut (Delhi NCR): named. Scope only: branded Android/iOS/web/admin + backend; AI diet plans, AI touchpoint audit, WhatsApp, Zoom, sales pipeline, courses, supplement shop, Razorpay. Outcome (Raghav): streamlined how they manage their dietitian workforce.
+Sports academy, Chandigarh: KEEP ANONYMOUS (client agreement restricts disclosure) until written consent. High-level modules only.
+NEVER publish fees, contract terms, or contract documents.
 
+## Features led (Raghav, 5 Dec)
+Most core features, not only Coach AI: meal planning workflow optimization, control panel, and more; improved via repeated research + customer feedback. Real coach-panel screenshots (demo account, demo clients only) are self-hosted in public/screens/. Remaining marketing visuals and brand logos are hotlinked from wellnessz.in (see src/lib/wz.ts; CSP in netlify.toml). Never add screenshots that show real client data.
 
-## Future Positioning
+## Lead story
+Coach AI, including the propose → preview → apply flow (every AI draft waits for coach approval).
 
-Technical Project Manager
-Startup Operator
-Product & Engineering Leader
+## Projects
+1. Zara: private AI second brain (live, godsbrain.duckdns.org, sign-in gated). No tech stack or cost details.
+2. Khoj: Hinglish AI product search (github.com/RaghavArora2/khoj).
+3. Minor: Commit OS, Job Hunter AI (live, sign-in gated). No metrics.
 
-NOT:
+## Positioning
+Product Manager for AI products: product thinking + hands-on AI building + delivery.
+Target roles: APM, PM, AI PM at startups (Delhi NCR or remote).
 
-- Student Developer
-- MERN Developer
-- Full Stack Developer
-- Coding Portfolio
+NOT: Technical Project Manager, Head of Operations, developer portfolio, freelance web dev.
